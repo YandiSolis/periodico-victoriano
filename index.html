@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NANI INFORMA | Edición Especial</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400..900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variables de color tomadas del array $colores de PHP */
+        :root {
+            --color-laton: #B68E54;    /* laton_pulido */
+            --color-cobre: #7B3F00;     /* cobre_viejo */
+            --color-carbon: #1C1C1C;    /* carbon */
+            --color-pergamino: #F4E4BC; /* pergamino */
+            --color-vapor: #A8A9AD;     /* vapor_gris */
+            
+            --font-titulo: 'Cinzel', serif; 
+            --font-encabezado: 'Playfair Display', serif; 
+            --font-cuerpo: 'Old Standard TT', serif; 
+        }
+
+        body {
+            font-family: var(--font-cuerpo);
+            background-color: var(--color-carbon);
+            color: var(--color-carbon);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .periodico-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 20px 0;
+            padding: 30px;
+            background-color: var(--color-pergamino);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 10px double var(--color-laton); 
+        }
+
+        .header-principal {
+            border-bottom: 5px double var(--color-carbon);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .header-principal h1 {
+            font-family: var(--font-titulo);
+            font-weight: 900;
+            font-size: clamp(2.5rem, 6vw, 5rem); 
+            margin: 0;
+            line-height: 1;
+            color: var(--color-cobre); 
+            text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
+        }
+
+        .sub-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--color-carbon);
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            font-family: var(--font-encabezado);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+        .sub-header span {
+            font-style: italic;
+        }
+
+        .ultimahora-banner {
+            background-color: var(--color-carbon);
+            color: var(--color-pergamino);
+            padding: 8px 15px;
+            margin-bottom: 25px;
+            border: 3px solid var(--color-cobre);
+            font-family: var(--font-encabezado);
+            font-weight: 700;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .ultimahora-banner p {
+            margin: 5px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: clamp(0.75rem, 2vw, 1rem);
+        }
+        .ultimahora-banner strong {
+            color: var(--color-laton);
+            margin-right: 10px;
+        }
+
+        .main-content {
+            display: grid;
+            /* La noticia editorial ocupa todo el ancho, por eso es importante el 'minmax' */
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 20px;
+        }
+
+        .noticia-item {
+            padding-right: 15px;
+            border-right: 1px dashed var(--color-vapor); 
+            margin-bottom: 20px;
+        }
+        .noticia-item:nth-child(3n) { 
+            border-right: none;
+            padding-right: 0;
+        }
+        .noticia-item:last-child {
+             border-right: none;
+             padding-right: 0;
+        }
+        /* Ajuste para que el penúltimo artículo tenga borde si no es múltiplo de 3, y el último no */
+        .main-content article:nth-last-child(2):not(:nth-child(3n)) {
+            border-right: 1px dashed var(--color-vapor);
+            padding-right: 15px;
+        }
+
+
+        .noticia-item h2 {
+            font-family: var(--font-encabezado);
+            font-weight: 700;
+            font-size: 1.5rem;
+            line-height: 1.2;
+            margin-top: 0;
+            color: var(--color-cobre);
+            border-bottom: 1px solid var(--color-vapor);
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+        }
+
+        .noticia-item img {
+            width: 100%;
+            height: auto;
+            border: 2px solid var(--color-carbon);
+            margin-bottom: 15px;
+            max-height: 250px;
+            object-fit: cover;
+            filter: grayscale(80%) contrast(1.2);
+        }
+        
+        .noticia-item.editorial {
+            /* Ocupa las tres columnas en la cuadrícula */
+            grid-column: 1 / -1; 
+            border: 3px solid var(--color-cobre);
+            padding: 20px;
+            background-color: #EDE3BB; /* Tono más oscuro de pergamino */
+            font-style: italic;
+            text-align: justify;
+        }
+        .noticia-item.editorial h2 {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--color-carbon);
+            border-bottom: 3px double var(--color-cobre);
+        }
+        .noticia-item.editorial p {
+            text-indent: 30px;
+        }
+
+        /* Ajustes para dispositivos móviles */
+        @media (max-width: 768px) {
+            .periodico-container {
+                width: 95%;
+                padding: 15px;
+            }
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            .noticia-item {
+                /* Eliminar todos los bordes derechos en móvil */
+                border-right: none !important; 
+                padding-right: 0 !important;
+                border-bottom: 1px dashed var(--color-vapor);
+            }
+            .noticia-item:last-child {
+                border-bottom: none;
+            }
+            .main-content article:nth-last-child(2) {
+                 border-right: none !important;
+                 padding-right: 0 !important;
+            }
+        }
+        
+        .noticia-item p {
+            text-align: justify;
+            text-indent: 20px;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="periodico-container">
+        
+        <header class="header-principal">
+            <h1>NANI INFORMA</h1>
+        </header>
+
+        <div class="sub-header">
+            <span>Veritas Aeterna In Tenebris (La Verdad Eterna en la Oscuridad)</span>
+            <span>Edición de Un Penique</span>
+            <span>Martes, Diciembre 9, 2025</span> 
+        </div>
+
+        <section class="ultimahora-banner">
+            <p>
+                <strong>ÚLTIMA HORA</strong>
+                ¡EXTRA! El famoso inventor Nikola Tesla ha perdido su paraguas volador en Regent’s Park. Se ruega a quien lo encuentre contactar a la Oficina Telegráfica. • Última Hora: La policía irrumpe en un club clandestino donde se jugaba al ajedrez con autómatas ilegales.
+            </p>
+        </section>
+
+        <main class="main-content">
+            
+            <article class="noticia-item">
+                <h2>Política: Escándalo en Westminster: Lord Harrington Cuestiona los Subsidios al Éter</h2>
+                <img src="https://placehold.co/400x300/A8A9AD/1C1C1C?text=Parlamento+Londres" alt="Ilustración de la noticia: Política: Escándalo en Westminster: Lord Harrington Cuestiona los Subsidios al Éter">
+                <p>La Cámara de los Lores se vio envuelta en un acalorado debate tras la denuncia de Lord Harrington, quien afirma que los fondos destinados a la investigación del Éter han sido desviados a proyectos privados de dudosa moralidad. El Primer Ministro defiende la transparencia, aunque los críticos exigen una auditoría inmediata de la Oficina de Innovación Aérea. Se rumorea que el conflicto podría llevar a una moción de censura, la primera en dos décadas, poniendo en jaque la estabilidad del actual gabinete. La oposición ha calificado el manejo de los fondos como 'un agujero negro en el bolsillo de la nación'.</p>
+            </article>
+
+            <article class="noticia-item">
+                <h2>Sociedad: La Moda de los Corsés Neumáticos: ¿Libertad o Locura Apretada?</h2>
+                <img src="https://placehold.co/300x200/A8A9AD/1C1C1C?text=Dibujo+Moda+Victoriana" alt="Ilustración de la noticia: Sociedad: La Moda de los Corsés Neumáticos: ¿Libertad o Locura Apretada?">
+                <p>La última tendencia de la alta sociedad son los 'corsés neumáticos', aparatos que utilizan pequeñas bombas de aire para modificar la silueta con presiones ajustables. Mientras que sus diseñadores los alaban como el pináculo de la elegancia industrial, los médicos de Harley Street advierten sobre los riesgos para la respiración y la circulación. Lady Beatrice, una conocida socialité, defendió la invención: 'Es una ingeniería exquisita. Me siento tan ajustada como un reloj suizo'. Sin embargo, en el East End, el corsé se ha adaptado para incorporar pequeños motores de vapor para movilidad reducida.</p>
+            </article>
+
+            <article class="noticia-item">
+                <h2>Espectáculos: El Fenómeno del Teatro de Sombras Cinéticas de Monsieur Lumière</h2>
+                <img src="https://placehold.co/300x200/A8A9AD/1C1C1C?text=Proyector+Antiguo" alt="Ilustración de la noticia: Espectáculos: El Fenómeno del Teatro de Sombras Cinéticas de Monsieur Lumière">
+                <p>El Royal Opera House fue testigo del debut de la 'Lámpara Proyectora de Movimiento' de Monsieur Henri Lumière, un artilugio capaz de proyectar 'sombras' que bailan y gesticulan en una pantalla. El público quedó hipnotizado ante el espectáculo, que promete una nueva forma de entretenimiento nunca antes vista. Las críticas son unánimes: es la 'magia de la luz y el movimiento'. Los puristas del teatro, no obstante, se quejan de la falta de alma en las figuras proyectadas, comparándolo con 'un fantasma de la actuación humana'. Se esperan colas kilométricas en las próximas funciones.</p>
+            </article>
+            
+            <article class="noticia-item">
+                <h2>Ciencia: El Nuevo Elemento "Aetherium" Podría Sustituir al Carbón en las Luminarias Públicas</h2>
+                <img src="https://placehold.co/300x200/A8A9AD/1C1C1C?text=Probeta+de+Laboratorio" alt="Ilustración de la noticia: Ciencia: El Nuevo Elemento 'Aetherium' Podría Sustituir al Carbón en las Luminarias Públicas">
+                <p>Científicos de Cambridge han anunciado el aislamiento exitoso de un nuevo elemento gaseoso, denominado Aetherium. Este gas tiene la capacidad de emitir una luz fría y constante sin necesidad de combustión. Aunque su extracción es costosa, la ciudad de Londres ya ha financiado pruebas para reemplazar los faroles de gas por luminarias de Aetherium, lo que reduciría drásticamente la contaminación. El Dr. Elias Thorne advierte, sin embargo, que el elemento parece tener una misteriosa conexión con el campo magnético terrestre, lo que podría tener 'consecuencias impredecibles' a largo plazo.</p>
+            </article>
+
+            <article class="noticia-item editorial">
+                <h2>Editorial: La Moralidad de la Ingeniería Genética en los Jardines de Kew</h2>
+                <p>El reciente éxito en la creación de una rosa azul resistente a la peste en Kew Gardens abre un dilema moral. ¿Tiene el hombre derecho a alterar la naturaleza a voluntad? La Iglesia anglicana ha emitido una declaración cautelosa, instando a los científicos a recordar que 'toda vida es un diseño divino'. Nosotros, en NANI INFORMA, creemos que el progreso debe ir de la mano con la piedad y la prudencia. Si la ciencia nos da la llave para crear vida, también debe darnos la sabiduría para no abrir puertas que es mejor dejar cerradas.</p>
+            </article>
+
+            <article class="noticia-item">
+                <h2>Deportes: El Campeonato Anual de Bicicletas a Vapor: Un Recorrido Épico por los Cotswolds</h2>
+                <img src="https://placehold.co/300x200/A8A9AD/1C1C1C?text=Bicicleta+a+Vapor" alt="Ilustración de la noticia: Deportes: El Campeonato Anual de Bicicletas a Vapor: Un Recorrido Épico por los Cotswolds">
+                <p>Sir Reginald Fawkes ha ganado por un estrecho margen el codiciado Título de Hierro del Campeonato de Bicicletas a Vapor. La carrera, que recorrió las colinas y valles de los Cotswolds, fue un espectáculo de velocidad y vapor. La bicicleta de Sir Reginald, 'El Colibrí de Bronce', sufrió un sobrecalentamiento en el tramo final, pero su ingenio y la asistencia rápida de su equipo de mecánicos le aseguraron la victoria. El público está pidiendo que la próxima carrera incluya vehículos propulsados por cohetes, aunque la organización duda de la seguridad de tal propuesta.</p>
+            </article>
+        </main>
+        
+    </div>
+</body>
+</html>
